@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film Edit Show</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050008;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  padding: 20px;
+  width: 100%;
+}
+
+h1 {
+  direction: ltr;
+  font-size: clamp(38px, 8vw, 90px);
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 0 8px #ff45db,
+    0 0 20px #ff45db,
+    0 0 45px #a000ff,
+    0 0 80px #a000ff;
+}
+
+h1 span {
+  display: inline-block;
+  opacity: 0;
+  animation: appear .6s forwards;
+  animation-delay: calc(var(--i) * .09s);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px) scale(.7); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.line {
+  width: 250px;
+  max-width: 80%;
+  height: 2px;
+  margin: 25px auto;
+  background: linear-gradient(90deg, #a000ff, #ff45db);
+  box-shadow: 0 0 15px #ff45db;
+}
+
+.subtitle {
+  color: #e9b6ff;
+  letter-spacing: 5px;
+  margin-bottom: 40px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+  padding: 15px 25px;
+  min-width: 145px;
+  border: 1px solid #e34aff;
+  border-radius: 30px;
+  background: #16051f;
+  box-shadow: 0 0 12px #a000ff;
+  transition: .3s;
+  font-weight: bold;
+}
+
+a:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px #ff45db, 0 0 45px #a000ff;
+}
+
+.youtube { border-color: #ff4080; }
+.instagram { border-color: #ff45db; }
+.tiktok { border-color: #b75aff; }
+
+footer {
+  position: fixed;
+  bottom: 15px;
+  color: #795b85;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1 id="title"></h1>
+
+<div class="line"></div>
+
+<p class="subtitle">ACTION • DRAMA • CREATIVITY</p>
+
+<div class="buttons">
+<a class="youtube" href="https://www.youtube.com/channel/UCspiDeSwYd1m-kSRYHYW7Pg" target="_blank">▶ YouTube</a>
+
+<a class="instagram" href="https://www.instagram.com/mrshowedit/" target="_blank">◎ Instagram</a>
+
+<a class="tiktok" href="https://www.tiktok.com/@filmeditshow" target="_blank">♪ TikTok</a>
+</div>
+
+</div>
+
+<footer>FILM EDIT SHOW</footer>
+
+<script>
+const name = "Film Edit Show";
+const title = document.getElementById("title");
+
+[...name].forEach((letter, index) => {
+  const span = document.createElement("span");
+  span.textContent = letter === " " ? "\u00a0" : letter;
+  span.style.setProperty("--i", index);
+  title.appendChild(span);
+});
+</script>
+
+</body>
+</html>
