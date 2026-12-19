@@ -1,0 +1,25 @@
+name: Update stats
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node update-stats.mjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TT_TOKEN: ${{ secrets.TT_TOKEN }}
+      - run: |
+          git config user.name "stats-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add stats.json
+          git diff --cached --quiet || (git commit -m "Update stats" && git push)
