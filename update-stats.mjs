@@ -9,7 +9,7 @@ async function j(url, opt) {
 }
 
 try {
-  const d = await j(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=UCspiDeSwYd1m-kSRYHYW7Pg&key=${process.env.YT_API_KEY}`);
+  const d = await j(`https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=filmshowedit&key=${process.env.YT_API_KEY}`);
   const st = d.items?.[0]?.statistics;
   if (st && !st.hiddenSubscriberCount) s.youtube = Number(st.subscriberCount);
 } catch (e) { console.error('YouTube:', e.message); }
