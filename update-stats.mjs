@@ -10,7 +10,7 @@ async function j(url, opt) {
 
 try {
   const d = await j(`https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=filmshowedit&key=${process.env.YT_API_KEY}`);
-  const st = d.items?.[0]?.statistics;
+  console.log('YouTube items:', d.items?.length ?? 0); console.log('YouTube statistics:', JSON.stringify(d.items?.[0]?.statistics ?? null)); const st = d.items?.[0]?.statistics;
   if (st && !st.hiddenSubscriberCount) s.youtube = Number(st.subscriberCount);
 } catch (e) { console.error('YouTube:', e.message); }
 
