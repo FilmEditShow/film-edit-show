@@ -40,7 +40,7 @@ h1 {
 }
 
 h1 span {
-  display: inline-block;
+  display: inline;
   opacity: 0;
   animation: appear .6s forwards;
   animation-delay: calc(var(--i) * .09s);
@@ -164,13 +164,8 @@ fetch('stats.json?'+Date.now()).then(function(r){return r.json()}).then(function
 <script>
 const name = "محرقة الأكشن";
 const title = document.getElementById("title");
-
-[...name].forEach((letter, index) => {
-  const span = document.createElement("span");
-  span.textContent = letter === " " ? "\u00a0" : letter;
-  span.style.setProperty("--i", index);
-  title.appendChild(span);
-});
+title.textContent = name;
+title.animate([{opacity:0,transform:"translateY(30px) scale(.7)",filter:"blur(8px)"},{opacity:1,transform:"translateY(0) scale(1)",filter:"blur(0)"}],{duration:900,fill:"forwards",easing:"ease-out"});
 </script>
 
 <div style="position:fixed;bottom:12px;right:12px;width:auto;text-align:right;font-size:11px;letter-spacing:2px;color:#b78aff;opacity:.75;">Made by محرقة الأكشن</div>
